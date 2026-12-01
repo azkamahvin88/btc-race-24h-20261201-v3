@@ -135,7 +135,8 @@ max_slippage_bps 200. All integer math, next-bar execution.
 | **mean W1–W4** | | **+$7.17** | **12** | | **<= 2.36%** | |
 | W1–W4 at 2x costs | | +$5.66 | | | | 3/4 positive |
 | **W5 2026-11-30/12-01 (HELD OUT, this dev window)** | **+2.87% up** | **+$7.35** | **10** | **$3.24** | **1.57%** | **0.75** |
-| W5 at 2x costs | | +$2.54 | 10 | $6.46 | 1.74% | 0.75 |
+| W5 at 2x fees (official cost_sensitivity) | | +$4.15 | 10 | | | |
+| W5 at 2x fees AND 2x slippage (offline stress, stricter) | | +$2.54 | 10 | $6.46 | 1.74% | 0.75 |
 
 W5 fills (decision -> fill next bar open): buy bar 187 $58,727 → TP sell bar
 258 $59,150 → sell bar 425 $59,290; buy bar 496 $59,954 → TP sell bar 586
@@ -161,7 +162,14 @@ for it). v2's strategy on W5: +$4.52, 9 trades. B&H on W5: +$25.26, 1 trade
 - Built from source into ~/python3.13 (the VM image has no python3.13;
   /opt/python3.13 from the v2 round is gone after the VM replacement).
 - `PATH=~/python3.13/bin:$PATH node cli/makefun.mjs grade-local --kit . --bot ../repo --driver process --save ../grade-v3 --json`
-- Result: status finished, net PnL **+$7.35** USDC (matches the mirror to the
-  cent), trades 10, maxDD 1.57%, fees $3.24, 0 rejected, constraints compliant.
-  Determinism: the grader runs the bot twice; the two action logs match.
+- Result: status finished, error null, valid true; net PnL **+$7.353411** USDC
+  (matches the mirror to the cent), trades 10, rejected 0, maxDD 1.5681%,
+  win rate 0.75, fees $3.237759, constraints compliant (trades_ok,
+  drawdown_ok); official 2x-fees net PnL +$4.149874. Determinism: the grader
+  runs the bot twice and the action logs match (l1 reproduced: true).
+  result sha256 fb6bf0e77a5cf1fee824b2fe2ce32e7633250976dbff60acbccb01c748918f9e,
+  action-log sha256
+  56fde5993cfae8a701fc24e6e621e2a8a3825a8491f8fe3f872448649a1c1a4c.
+  Eligibility flags no_transcripts / coverage_below_gate / cost_unpriced are
+  expected here — they clear once the bundle is attached at submit time.
   Files: grade-v3/summary.json, grade-v3/result.json, grade-v3/action-log.json.
