@@ -18,7 +18,7 @@ One position at a time, full size, next-bar execution:
 
 ## Evidence
 
-Walk-forward on four earlier real cbBTC 24h windows (down −4.91%, flat +0.49%, up +3.64%, flat +0.15%): mean net PnL **+$7.17**, worst fold **−$5.40**, positive on 3 of 4 folds, max drawdown at most 2.36%, 12 trades — also positive at doubled fees (+$5.66 mean). The v2 strategy scores −$8.50 mean on the same four folds. Held-out dev window (this competition): **+$7.35 net PnL, 10 trades, maxDD 1.57%, win rate 0.75** — also positive at doubled fees (+$2.54). Buy-and-hold makes +$25.26 on the dev window but loses −$52.59 on the down fold, so it was rejected: the rider is picked for the unseen race window, not for the dev window's number. Full candidate table, per-fold results and the leaderboard study: [STUDY.md](STUDY.md).
+Walk-forward on four earlier real cbBTC 24h windows (down −4.91%, flat +0.49%, up +3.64%, flat +0.15%): mean net PnL **+$7.17**, worst fold **−$5.40**, positive on 3 of 4 folds, max drawdown at most 2.36%, 12 trades — also positive at doubled fees (+$5.66 mean). The v2 strategy scores −$8.50 mean on the same four folds. Held-out dev window (this competition): **+$7.35 net PnL, 10 trades, maxDD 1.57%, win rate 0.75** — also positive at doubled fees (+$4.15 official; +$2.54 under the stricter offline fee+slippage-doubled stress). Buy-and-hold makes +$25.26 on the dev window but loses −$52.59 on the down fold, so it was rejected: the rider is picked for the unseen race window, not for the dev window's number. Full candidate table, per-fold results and the leaderboard study: [STUDY.md](STUDY.md).
 
 ## Run it
 
