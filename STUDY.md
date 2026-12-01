@@ -167,9 +167,11 @@ for it). v2's strategy on W5: +$4.52, 9 trades. B&H on W5: +$25.26, 1 trade
   win rate 0.75, fees $3.237759, constraints compliant (trades_ok,
   drawdown_ok); official 2x-fees net PnL +$4.149874. Determinism: the grader
   runs the bot twice and the action logs match (l1 reproduced: true).
-  result sha256 fb6bf0e77a5cf1fee824b2fe2ce32e7633250976dbff60acbccb01c748918f9e,
+  result sha256 63a44a4e2b453774950b669d94a9d7913c6308a76d33848d6d68753cd452911a,
   action-log sha256
-  56fde5993cfae8a701fc24e6e621e2a8a3825a8491f8fe3f872448649a1c1a4c.
+  56fde5993cfae8a701fc24e6e621e2a8a3825a8491f8fe3f872448649a1c1a4c
+  (identical action log across the re-grade after a docs-only commit —
+  the bot code is unchanged).
   Eligibility flags no_transcripts / coverage_below_gate / cost_unpriced are
   expected here — they clear once the bundle is attached at submit time.
   Files: grade-v3/summary.json, grade-v3/result.json, grade-v3/action-log.json.
